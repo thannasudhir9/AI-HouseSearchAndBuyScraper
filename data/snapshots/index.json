@@ -1,0 +1,167 @@
+[
+  {
+    "file": "scrape_20260602_190153.json",
+    "scraped_at": "2026-06-02 19:01:53 CEST",
+    "count": 98,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_190104.json",
+    "scraped_at": "2026-06-02 19:01:04 CEST",
+    "count": 96,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_190034.json",
+    "scraped_at": "2026-06-02 19:00:34 CEST",
+    "count": 95,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_185907.json",
+    "scraped_at": "2026-06-02 18:59:07 CEST",
+    "count": 93,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_185731.json",
+    "scraped_at": "2026-06-02 18:57:31 CEST",
+    "count": 91,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_185520.json",
+    "scraped_at": "2026-06-02 18:55:20 CEST",
+    "count": 89,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_185153.json",
+    "scraped_at": "2026-06-02 18:51:53 CEST",
+    "count": 85,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_185023.json",
+    "scraped_at": "2026-06-02 18:50:23 CEST",
+    "count": 84,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_184554.json",
+    "scraped_at": "2026-06-02 18:45:54 CEST",
+    "count": 81,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_182600.json",
+    "scraped_at": "2026-06-02 18:26:00 CEST",
+    "count": 69,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_181519.json",
+    "scraped_at": "2026-06-02 18:15:19 CEST",
+    "count": 47,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_180906.json",
+    "scraped_at": "2026-06-02 18:09:06 CEST",
+    "count": 47,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24",
+      "ohne-makler"
+    ]
+  },
+  {
+    "file": "scrape_20260602_174834.json",
+    "scraped_at": "2026-06-02 17:48:34 CEST",
+    "count": 32,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24"
+    ]
+  },
+  {
+    "file": "scrape_20260602_174049.json",
+    "scraped_at": "2026-06-02 17:40:49 CEST",
+    "count": 30,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24"
+    ]
+  },
+  {
+    "file": "scrape_20260602_173912.json",
+    "scraped_at": "2026-06-02 17:39:12 CEST",
+    "count": 9,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24"
+    ]
+  },
+  {
+    "file": "scrape_20260602_173843.json",
+    "scraped_at": "2026-06-02 17:38:43 CEST",
+    "count": 21,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24"
+    ]
+  },
+  {
+    "file": "scrape_20260602_155108.json",
+    "scraped_at": "2026-06-02 15:51:08 CEST",
+    "count": 20,
+    "sources": [
+      "deutsche-bank-immobilien",
+      "immobilienscout24"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "01-home.png",
+    "title": "Home",
+    "description": "Home page with all places chips"
+  },
+  {
+    "file": "02-dashboard-table.png",
+    "title": "Dashboard",
+    "description": "Dashboard table with filters and scores"
+  },
+  {
+    "file": "03-dashboard-cards-dark.png",
+    "title": "Dashboard",
+    "description": "Card view and dark theme"
+  },
+  {
+    "file": "04-docs.png",
+    "title": "Docs",
+    "description": "Docs tab showing project documentation"
+  },
+  {
+    "file": "05-screenshots.png",
+    "title": "Screenshots",
+    "description": "Screenshots tab gallery"
+  }
+]
