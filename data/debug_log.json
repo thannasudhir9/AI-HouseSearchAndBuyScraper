@@ -1,0 +1,37 @@
+{
+  "last_run": "2026-06-02T15:36:01.118488",
+  "failures": [
+    {
+      "url": "https",
+      "error": "//www.deutsche-bank-immobilien.de/ratgeber/kaeufer/interview-steinbacher: 404 Client Error: Not Found for url: https://www.deutsche-bank-immobilien.de/ratgeber/kaeufer/interview-steinbacher",
+      "time": "2026-06-02T15:36:01.078276"
+    }
+  ],
+  "testResults": [
+    {
+      "name": "Data file exists",
+      "passed": true,
+      "detail": "/Users/sthanna/Downloads/Cursor/AI-HouseAndRentScraper/data/scraped_data_store.json"
+    },
+    {
+      "name": "At least 1 record",
+      "passed": true,
+      "detail": "18 records"
+    },
+    {
+      "name": "All records have URL",
+      "passed": true,
+      "detail": "18/18 have URL"
+    },
+    {
+      "name": "All records have price",
+      "passed": false,
+      "detail": "17/18 have price"
+    },
+    {
+      "name": "Fee fields present",
+      "passed": true,
+      "detail": "brokerFee found"
+    }
+  ]
+}

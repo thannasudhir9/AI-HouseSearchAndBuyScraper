@@ -1,0 +1,11 @@
+{
+  "name": "ai-house-rent-scraper-ui-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:screenshots": "node scripts/test_and_capture_screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "latest"
+  }
+}

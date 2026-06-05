@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://www.immobilienscout24.de/expose/168111004",
+    "source": "immobilienscout24",
+    "title": "Komfortable Wohnung in zentraler Lage von Bad Vilbel mit Aufzug und Nidda-Blick",
+    "price": 389000,
+    "address": "61118 Bad Vilbel",
+    "city": "Bad Vilbel",
+    "rooms": 3,
+    "sizeM2": 99.04,
+    "yearBuilt": 2001,
+    "hausgeld": null,
+    "brokerFee": 3.57,
+    "floor": "1 von 3",
+    "condition": "Renovierungsbedürftig",
+    "heatingType": "Zentralheizung",
+    "description": "In der charmanten Stadt Bad Vilbel befindet sich diese attraktive Etagenwohnung, die sich ideal für alle bietet, die ein gemütliches Zuhause in einer bevorzugten Lage suchen. Die Wohnung verfügt über eine Wohnfläche von ca. 99.04m² und bietet damit ausreichend Platz für ein komfortables Wohnen. Die Wohnung ist im 1. Obergeschoss eines Massivbaus gelegen und verfügt über einen praktischen Personena",
+    "propertyType": "Wohnung",
+    "state": "Hessen"
+  },
+  {
+    "url": "https://www.immobilienscout24.de/expose/166576008",
+    "source": "immobilienscout24",
+    "title": "Exklusive leerstehende Wohnung mit Skylineblick und Penthouse-Charakter!",
+    "price": 399000,
+    "address": "60388 Frankfurt am Main",
+    "city": "Frankfurt am Main",
+    "rooms": 4,
+    "sizeM2": 101,
+    "yearBuilt": 1965,
+    "hausgeld": 465,
+    "brokerFee": 3.57,
+    "condition": "Gepflegt",
+    "heatingType": "Zentralheizung",
+    "description": "Diese schön gelegene 3-4 Zimmer Wohnung mit ca. 101 m² Wohnfläche befindet sich im Dachgeschoss in einem 8-Parteienhaus und verfügt über einen tollen Ausblick am Villaberg Richtung Frankfurter Skyline und Offenbach am Main.\nSie besitzt neben dem Flur, 2 Schlafzimmer, ein Wohnzimmer, eine Wohnküche sowie ein Vollbad mit Tageslicht. \nZudem hat die Wohnung 2 Balkone auf denen Sie den herrlichen Weitb",
+    "propertyType": "Wohnung",
+    "state": "Hessen"
+  }
+]
