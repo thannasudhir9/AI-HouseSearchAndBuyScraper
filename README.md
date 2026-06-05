@@ -1,156 +1,127 @@
-# Frankfurt Area Apartment Listings
-Last updated: 2026-06-02 15:13:05 CEST
+# Frankfurt Area Housing Finder
+Last updated: 2026-06-05 12:45:49 CEST
 
+Multi-source property scraper + React dashboard for buying apartments/houses in Frankfurt region (Offenbach, Darmstadt, Hattersheim, Eschborn, Bad Vilbel, etc.).
 
-This project provides a lightweight local website to compare property listings near Frankfurt (Offenbach and surrounding areas), with original source links preserved for navigation.
+**98 listings · 3 sources · 21 cities · live scrape log · full cost breakdown**
 
-## Documentation
+---
 
-For full documentation (structure, architecture, technical details, design decisions), see:
+## Screenshots
 
-- `docs/PROJECT_DOCUMENTATION.md`
-- `docs/FUTURE_SCOPE.md`
+### Home — City Browser + Stats
+![Home](screenshots/01-home.png)
 
-## UI stack
+### Dashboard — Table View with Filters
+![Dashboard Table](screenshots/02-dashboard-table.png)
 
-The UI is now built with:
+### Dashboard — Card View (Dark Theme)
+![Cards Dark](screenshots/03-dashboard-cards-dark.png)
 
-- React 18 (CDN/UMD runtime)
-- Bootstrap 5 + Bootstrap Icons
-- Custom CSS (`styles.css`)
+### Docs Tab
+![Docs](screenshots/04-docs.png)
 
-Main frontend entry:
+### Screenshots Tab
+![Screenshots](screenshots/05-screenshots.png)
 
-- `app-react.js`
+---
 
-Tabs available in app:
+## Features
 
-- Home
-- Dashboard
-- Docs
-- Screenshots
+| Feature | Detail |
+|---|---|
+| **3 data sources** | Deutsche Bank Immobilien, ImmobilienScout24, Ohne-Makler |
+| **Live scrape log** | SSE terminal modal — streams stdout from all scrapers in real time |
+| **Full cost breakdown** | Broker fee, notary, transfer tax, Hausgeld, monthly mortgage estimate |
+| **Table + Card views** | Sticky-header table with horizontal scroll; rich cost breakdown cards |
+| **Column search** | Per-column live filter row inside table header |
+| **km to Frankfurt** | Color-coded distance column (🟢 ≤10km, 🟡 ≤20km, 🔴 >20km) |
+| **EN/DE toggle** | Client-side translation of German titles and property types |
+| **Dark/light theme** | Persisted in localStorage |
+| **Timestamped snapshots** | Every scrape saves `data/snapshots/scrape_TIMESTAMP.json` |
+| **Deduplication** | By URL + title+city+price fingerprint |
+| **Debug tab** | Scrape stats, 5 auto-tests, failure log |
 
-## Quick start
+---
 
-Recommended app server (includes scrape trigger API):
-
-```bash
-python3 scripts/run_web_app.py
-```
-
-Then open `http://localhost:8080`.
-
-Static-only mode (no scrape trigger endpoint):
-
-```bash
-python3 -m http.server 8080
-```
-
-Open `http://localhost:8080`.
-
-## Automated UI screenshot test
-
-1. Install dependencies:
+## Quick Start
 
 ```bash
+# Install Python deps
+pip install requests beautifulsoup4 lxml
+
+# Install Node deps + Playwright browser
 npm install
 npx playwright install chromium
+
+# Start app server
+python3 scripts/run_web_app.py
+# Open http://localhost:8080
 ```
 
-2. Run screenshot test:
+---
 
+## Scraping
+
+### Add specific IS24 listings
 ```bash
-npm run test:screenshots
-```
-
-3. Output:
-
-- Images in `screenshots/`
-- Manifest in `screenshots/manifest.json`
-- Auto-visible in the website `Screenshots` tab
-
-## Update all documentation timestamps
-
-Run this command to refresh the `Last updated` field in all docs:
-
-```bash
-python3 scripts/update_docs_timestamp.py
-```
-
-## Scraped data local store and website trigger
-
-- Local store file: `data/scraped_data_store.json`
-- It contains:
-  - `last_scraped_at`
-  - merged `records`
-  - file and source stats
-
-Manual refresh:
-
-```bash
-python3 scripts/scrape_multi_source.py --max-pages 120 --max-depth 2
+node scripts/scrape_is24_playwright.mjs --urls 166980226,162430215
 python3 scripts/refresh_data_store.py
 ```
 
-From website:
+### Run full scrape (all sources)
+Click **"Scrape Now"** button in the UI — live log streams in a terminal modal.
 
-- Open `Docs` tab
-- Use `Trigger Scrape` in `Scraped Data Status`
-- App updates local JSON store and refreshes listing data
-
-## Refresh data by scraping
-
-1. Install dependencies:
-
-```bash
-python3 -m pip install requests beautifulsoup4 lxml
-```
-
-2. Run scraper:
-
+Or manually:
 ```bash
 python3 scripts/scrape_deutsche_bank.py
+node scripts/scrape_is24_playwright.mjs
+node scripts/scrape_ohne_makler.mjs
+python3 scripts/scrape_multi_source.py --max-pages 80 --max-depth 2
+python3 scripts/refresh_data_store.py
 ```
 
-Output is written to `data/listings.json`.
+---
 
-## Multi-source scraping (ImmoScout24 + other portals)
+## Project Structure
 
-Use the multi-source crawler:
-
-```bash
-python3 scripts/scrape_multi_source.py --max-pages 100 --max-depth 2
+```text
+├─ index.html                    # React mount root
+├─ app-react.js                  # Full React UI
+├─ styles.css                    # Design system (light/dark)
+├─ data/
+│  ├─ scraped_data_store.json    # Unified deduped store
+│  ├─ listings.json              # Deutsche Bank listings
+│  ├─ listings_is24.json         # IS24 listings
+│  ├─ listings_ohne_makler.json  # Ohne-Makler listings
+│  └─ snapshots/                 # Timestamped scrape history
+├─ scripts/
+│  ├─ run_web_app.py             # HTTP server + SSE backend
+│  ├─ scrape_deutsche_bank.py    # DB scraper (requests + BS4)
+│  ├─ scrape_is24_playwright.mjs # IS24 Playwright scraper
+│  ├─ scrape_ohne_makler.mjs     # Ohne-Makler Playwright scraper
+│  ├─ scrape_multi_source.py     # Generic BFS crawler
+│  └─ refresh_data_store.py      # Merge + dedup + snapshot
+├─ docs/
+│  ├─ PROJECT_DOCUMENTATION.md
+│  └─ FUTURE_SCOPE.md
+└─ logs/
+   └─ prompt_logs.md
 ```
 
-Output is written to `data/listings_multi_source.json`.
-The frontend now tries this file first, then falls back to `data/listings.json`.
+---
 
-Notes:
+## Docs
 
-- The crawler follows subpages from seed URLs per configured source.
-- Some websites can limit automated requests (anti-bot/captcha/login); for those, parser tuning or compliant API access may be needed.
-- Always respect each website's terms and legal requirements.
+- [Project Documentation](docs/PROJECT_DOCUMENTATION.md) — architecture, data model, all tracked source URLs
+- [Future Scope](docs/FUTURE_SCOPE.md) — roadmap
+- [Prompt Logs](logs/prompt_logs.md) — full session history
 
-## Prompt logs (date/time)
+---
 
-Prompt logs are stored in:
+## Notes
 
-- `logs/prompt_logs.md`
-
-Append a new timestamped log entry:
-
-```bash
-python3 scripts/log_prompt.py --prompt "your prompt text here"
-```
-
-Optional fields:
-
-```bash
-python3 scripts/log_prompt.py --prompt "updated filters request" --actor user --timezone Europe/Berlin
-```
-
-## Safety and data notes
-
-- Original listing URLs are preserved exactly.
-- External links are rendered with `rel="noopener noreferrer"` for safer navigation.
-- Source website content can change over time, so re-run the scraper periodically.
+- IS24 requires Playwright + system Chrome (headless) to bypass bot detection
+- Ohne-Makler listings have no broker fee (that's the point of the platform)
+- Fees not found on page are estimated at Hessen standard rates (marked `~`)
+- Revoke any tokens shared in chat immediately after use
